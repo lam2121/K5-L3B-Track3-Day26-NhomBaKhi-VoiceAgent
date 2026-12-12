@@ -11,11 +11,12 @@ description: "Task list for Track 002 (Nguyễn Trọng Khiêm — 2A202604109)"
 ## Evidence · 12 December 2026
 
 - Sync 1 landed through PRs #1 and #2 instead of the planned integration branch. The 17 non-null expectations in `64df40f` match the locked FAQ headings. All 21 retrieval cases passed on Docker, including four out-of-scope cases. These results were measured locally.
-- CP4 comes from `7db0070`. This branch builds on [PR #3](https://github.com/lam2121/K5-L3B-Track3-Day26-NhomBaKhi-VoiceAgent/pull/3) at `fd0c27a` so the observer and OpenRouter STT support are available before that PR lands on `main`.
+- CP4 comes from `7db0070`. [PR #3](https://github.com/lam2121/K5-L3B-Track3-Day26-NhomBaKhi-VoiceAgent/pull/3) added the observer and OpenRouter STT support to `main` at `741bd38`.
 - Setup used the project's Docker environment in place of a local virtual environment. The Docker runtime overrides the local VAD settings for CP5. This run uses [the spoken script](cp5.md), the final VAD settings and OpenRouter transcription on the demo machine. The Deepgram tuning measurements are reported separately.
 - Session `06e64329` captured 21 spoken questions. Audio started on 18 turns. Cartesia reported `quota_exceeded` during question 18 and produced no audio for questions 19–21. See [the report](../../docs/EVALUATION.md) for the scoring and latency denominators.
 - Local Docker checks passed with Ruff, 70 pytest cases and all seven submission checks.
-- [Draft PR #4](https://github.com/lam2121/K5-L3B-Track3-Day26-NhomBaKhi-VoiceAgent/pull/4) targets `main`. The remaining T008 sync depends on #3 landing. The roster update used the latest `main` at `d67962e` and only changed Khiêm's entry.
+- [PR #4](https://github.com/lam2121/K5-L3B-Track3-Day26-NhomBaKhi-VoiceAgent/pull/4) merged at `499316e`. Synced local `main` to that commit after both PRs landed.
+- Session `d08b88b7` repeated all 21 questions after the Cartesia key change. Audio started on 20 turns. Question 13 produced no audio. All four out-of-scope questions received spoken refusals. The report compares both sessions separately.
 
 ## Format: `[ID] [P?] [Story] Description`
 
@@ -60,7 +61,7 @@ description: "Task list for Track 002 (Nguyễn Trọng Khiêm — 2A202604109)"
 
 **Independent Test**: `ARCHITECTURE.md` has zero `TODO` tokens outside backticks (`count_todos == 0`).
 
-- [ ] T008 [US2] Pull `main` after Track `003` merges `specs/003-tuning-and-bonus/tuning-results.md` and Bonus module
+- [X] T008 [US2] Pull `main` after Track `003` merges `specs/003-tuning-and-bonus/tuning-results.md` and Bonus module
 - [X] T009 [US2] Fill `ARCHITECTURE.md` Section 2 (final chosen providers/params) and Section 4 (Baseline + ≥ 3 real tuning configs + trade-off conclusion + Bonus architecture note if applicable)
 
 ---

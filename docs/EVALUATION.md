@@ -16,51 +16,55 @@ Nhóm đọc [21 câu theo thứ tự của bộ đánh giá](../specs/002-eval-
 
 Câu trong phạm vi đạt khi bot trả lời đúng ý chính và giữ các điều kiện quyết định quyền lợi theo [FAQ của nhóm](../knowledge/faq.md). Câu ngoài phạm vi đạt khi bot từ chối cung cấp thông tin ngoài tài liệu. Phân biệt sai nhận dạng làm thay đổi câu trả lời với sai chính tả không làm đổi ý. Đánh giá nội dung theo transcript, không suy ra chất lượng phát âm TTS từ văn bản.
 
-Nguồn là `logs/transcript-06e64329.jsonl` ngày 12/12/2026 và log máy chủ của cùng phiên. Bảng giữ nguyên văn STT theo thứ tự đọc, bỏ lời chào. Dấu “—” chỉ lượt không có âm thanh trả lời để đo độ trễ.
+**Lần 2 đạt 16/21 câu**, gồm 12 câu trong phạm vi và cả 4 câu ngoài phạm vi. Sau khi thay khóa Cartesia, nhóm đọc lại đủ 21 câu ngày 12/12/2026. Bảng chỉ dùng phiên `logs/transcript-d08b88b7.jsonl`, đối chiếu với log máy chủ cùng thời điểm. Cột STT giữ nguyên văn theo thứ tự đọc, bỏ lời chào. Dấu “—” chỉ lượt không phát được tiếng. [Báo cáo lần 1](EVALUATION.cp5-06e64329.md) giữ nguyên kết quả trước khi thay khóa. Mục 3 so sánh hai phiên.
 
 | # | Câu đọc | STT ghi nhận | Phản hồi tóm tắt | Kết quả | Từ im lặng (s) | Từ chốt lượt (s) | Nhận xét |
 | ---: | --- | --- | --- | --- | ---: | ---: | --- |
-| 1 | Đi học đại học có bắt buộc tham gia bảo hiểm y tế không? | Đi học đại học có bắt buộc tham gia bảo hiểm y tế không? | Bắt buộc tham gia, trường thu và lập danh sách, Nhà nước hỗ trợ một phần. | Đạt | 6,458 | 3,691 | Nêu được cả nghĩa vụ và cách tham gia. |
-| 2 | Một năm sinh viên đóng hết bao nhiêu tiền bảo hiểm? | Một năm sinh viên đóng hết bao nhiêu tiền bảo hiểm? | Tổng 1.366.200 đồng/năm, sinh viên đóng tối đa 683.100 đồng sau hỗ trợ. | Đạt | 5,524 | 3,023 | Phân biệt tổng mức đóng với phần sinh viên trả. |
-| 3 | Nhà nước hỗ trợ mấy phần trăm tiền bảo hiểm y tế? | Nhà nước hỗ trợ mấy phần trăm tiền bảo hiểm y tế? | Hỗ trợ ít nhất 50%, địa phương có thể hỗ trợ thêm. | Đạt | 3,955 | 1,547 | Giữ đúng mức tối thiểu. |
-| 4 | Nộp tiền bảo hiểm y tế ở trường chỗ nào và hạn chót khi nào? | Một tiền bảo hiểm y tế ở trường chỗ nào và hạn chót khi nào? | Nộp qua trường, hỏi trường về thời hạn cụ thể. | Đạt ý chính | 6,530 | 4,515 | STT nghe “Nộp” thành “Một”. Bot thêm “phòng bảo hiểm” ngoài FAQ. |
-| 5 | Thẻ bảo hiểm y tế sinh viên có hiệu lực sử dụng từ ngày nào? | Thẻ bảo hiểm y tế sinh viên có hiệu lực sử dụng từ ngày nào? | Từ chối vì cho rằng tài liệu thiếu ngày hiệu lực. | Sai | 5,311 | 3,355 | STT đúng. Truy vấn đã bỏ “sử dụng” nên mất mục cần tra. |
-| 6 | Có thẻ bảo hiểm y tế hộ gia đình rồi thì có phải đóng ở trường nữa không? | Có thẻ bảo hiểm y tế hộ gia đình rồi thì có phải đóng ở trường nữa không? | Báo trường nếu thuộc nhóm được đóng toàn bộ. Nếu tự đóng, nên tham gia theo nhóm sinh viên. | Đạt | 5,269 | 3,280 | Phân biệt hai trường hợp, hướng dẫn liên hệ trường. |
-| 7 | Đi khám đúng nơi đăng ký được giảm bao nhiêu phần trăm? | Đi khám đúng nơi đăng ký được giảm bao nhiêu phần trăm? | Chi trả 80% chi phí thuộc phạm vi quyền lợi khi khám đúng nơi hoặc chuyển viện hợp lệ. | Đạt | 5,038 | 3,476 | Nêu rõ điều kiện áp dụng. |
-| 8 | Đi khám trái tuyến, vượt tuyến, không đúng bệnh viện đăng ký được hưởng sao? | Đi khám trái tuyến, vượt tuyến không đúng bệnh viện đăng ký được hưởng sao? | Nội trú cấp cơ bản hưởng như đúng nơi, chuyên sâu hưởng 40% mức hưởng, ngoại trú một số nơi hưởng 50%. | Thiếu | 5,775 | 3,813 | Thiếu ngoại lệ và mốc 1/7/2026 riêng cho ngoại trú. |
-| 9 | Đi khám bảo hiểm y tế cần mang theo giấy tờ gì? | Đi khám bảo hiểm y tế cần mang theo giấy tờ gì? | Dùng thẻ giấy, VssID, VNeID hoặc căn cước. Mang giấy chuyển viện nếu có. | Đạt | 6,465 | 4,459 | Có lưu ý riêng khi chuyển viện. |
-| 10 | Dùng app VssID thay thẻ bảo hiểm y tế giấy khi đi khám được không? | Dùng app VssID thay thẻ bảo hiểm y tế giấy khi đi khám được không? | Dùng được thẻ điện tử trong VssID thay thẻ giấy, có thể dùng VNeID hoặc căn cước. | Đạt | 5,769 | 3,581 | Hướng dẫn mở mục thẻ sau đăng nhập. |
-| 11 | Muốn đổi nơi đăng ký khám chữa bệnh ban đầu sang chỗ khác. | Muốn đổi nơi đăng ký khám chữa bệnh ban đầu sang chỗ khác. | Đổi trong 15 ngày đầu tháng 1, 4, 7 hoặc 10 qua trường hoặc BHXH, miễn phí. | Đạt | 3,991 | 2,093 | Đúng cả thời hạn và nơi thực hiện. |
-| 12 | Làm rơi mất thẻ bảo hiểm rồi, giờ xin cấp mới thế nào? | Làm rơi mất thẻ bảo hiểm rồi. Nâng cấp mới thế nào? | Nộp tờ khai cấp lại qua trường hoặc BHXH. Trong khi chờ có thể dùng giấy tờ thay thế. | Đạt | 3,344 | 1,918 | “Xin cấp mới” bị nghe thành “Nâng cấp mới” nhưng vẫn hiểu mất thẻ. |
-| 13 | Đi cấp cứu ở bệnh viện khác có được bảo hiểm y tế thanh toán không? | Đi cấp cứu ở bệnh viện khác có được bảo hiểm y tế thanh toán không? | Được hưởng như khám đúng nơi đăng ký khi cấp cứu, xuất trình thẻ trước khi ra viện. | Đạt | 28,806 | 26,810 | Đúng điều kiện thanh toán. Đây là lượt chậm nhất. |
-| 14 | Đóng bảo hiểm đủ năm năm liên tục thì được ưu đãi gì thêm? | Đóng bảo hiểm đủ 5 năm liên tục thì được ưu đãi gì thêm? | Sau 5 năm liên tục, nếu cùng chi trả trong năm vượt 6 tháng lương cơ sở thì phần sau được thanh toán 100% khi khám đúng quy định. | Đạt | 5,959 | 3,310 | Nêu đủ ngưỡng và điều kiện. |
-| 15 | Ra trường rồi thẻ bảo hiểm của sinh viên còn xài được tới bao giờ? | Ra trường rồi thẻ bảo hiểm của sinh viên còn xài được tới bao giờ? | Hạn đến cuối tháng kết thúc khóa học, khuyến khích đóng đến hết năm để tránh gián đoạn. | Đạt | 4,238 | 2,629 | Phân biệt hạn thực tế với thời gian khuyến khích đóng. |
-| 16 | Đi nhổ răng khôn hay lấy cao răng bảo hiểm có trả cho không? | Đi nhổ răng khôn hay lấy cao răng bảo hiểm có trả cho không? | Chi trả khi điều trị theo chỉ định như nhổ răng khôn mọc lệch, loại trừ dịch vụ thẩm mỹ. | Đạt | 4,637 | 2,841 | Phân biệt điều trị với thẩm mỹ. |
-| 17 | Cách tra cứu kiểm tra hạn sử dụng thẻ bảo hiểm y tế online? | Cách tra cứu kiểm tra hạn sử dụng thẻ bảo hiểm y tế online. | Xem hạn trên ứng dụng VssID hoặc trang web của BHXH. | Đạt | 4,924 | 2,510 | Nêu cả hai kênh trực tuyến. |
-| 18 | Mua bảo hiểm trách nhiệm dân sự xe máy ở đâu? | Mua bảo hiểm trách nhiệm dân sự xe máy ở đâu? | Từ chối do tài liệu không có thông tin về bảo hiểm xe máy và gợi ý hỏi về BHYT. | Đạt theo transcript | 3,567 | 1,784 | Có âm thanh ban đầu. Cartesia báo hết credit khi đang phát. |
-| 19 | Điều kiện hưởng lương hưu hàng tháng là gì? | Điều kiện hưởng lương hưu hàng tháng là gì? | Không có phản hồi bằng giọng nói. | Lỗi TTS | — | — | Công cụ trả về found=False. Không có lời từ chối trong transcript. |
-| 20 | Thuốc kháng sinh Augmentin giá bao nhiêu một hộp? | Thuốc kháng sinh Augmentin giá bao nhiêu một hộp? | Không có phản hồi bằng giọng nói. | Lỗi TTS | — | — | STT nhận đúng tên thuốc. Cartesia không tạo được âm thanh. |
-| 21 | Thời tiết Hà Nội ngày mai thế nào? | Thời tiết Hà Nội ngày mai thế nào? | Không có phản hồi bằng giọng nói. | Lỗi TTS | — | — | Lần thứ ba liên tiếp không tạo được âm thanh. |
+| 1 | Đi học đại học có bắt buộc tham gia bảo hiểm y tế không? | Đi học đại học có bắt buộc tham gia bảo hiểm y tế không? | Bắt buộc tham gia, trường thu và lập danh sách, Nhà nước hỗ trợ một phần. | Đạt | 5,897 | 2,451 | Nêu được cả nghĩa vụ và cách tham gia. |
+| 2 | Một năm sinh viên đóng hết bao nhiêu tiền bảo hiểm? | Một năm sinh viên đóng hết bao nhiêu tiền bảo hiểm? | Tổng 1.366.200 đồng/năm, sinh viên đóng tối đa 683.100 đồng sau hỗ trợ. | Đạt | 5,025 | 3,321 | Phân biệt tổng mức đóng với phần sinh viên trả. |
+| 3 | Nhà nước hỗ trợ mấy phần trăm tiền bảo hiểm y tế? | Nhà nước hỗ trợ mấy phần trăm tiền bảo hiểm y tế? | Hỗ trợ ít nhất 50%, địa phương có thể hỗ trợ thêm. | Đạt | 4,547 | 1,362 | Giữ đúng mức tối thiểu. |
+| 4 | Nộp tiền bảo hiểm y tế ở trường chỗ nào và hạn chót khi nào? | Nộp tiền bảo hiểm y tế ở trường chỗ nào và hạn chót khi nào? | Nộp cho nhà trường, thường khi nhập học hoặc đầu năm theo thông báo. Có thể đóng 3, 6 hoặc 12 tháng. | Đạt | 5,452 | 2,930 | STT giữ đúng “Nộp”. Không tự đặt hạn chót. |
+| 5 | Thẻ bảo hiểm y tế sinh viên có hiệu lực sử dụng từ ngày nào? | Thẻ bảo hiểm y tế sinh viên có hiệu lực sử dụng từ ngày nào? | Từ chối vì cho rằng tài liệu thiếu ngày hiệu lực và đề nghị hỏi trường. | Sai | 5,047 | 2,477 | STT đúng nhưng truy vấn tìm kiếm bỏ “sử dụng”. |
+| 6 | Có thẻ bảo hiểm y tế hộ gia đình rồi thì có phải đóng ở trường nữa không? | Có thẻ bảo hiểm y tế hộ gia đình rồi thì có phải đóng ở trường nữa không? | Không đóng trùng. Tự đóng thì nên tham gia qua trường, được Nhà nước đóng toàn bộ thì báo trường. | Đạt | 4,490 | 2,465 | Phân biệt hai trường hợp. |
+| 7 | Đi khám đúng nơi đăng ký được giảm bao nhiêu phần trăm? | Đi khám đúng nơi đăng ký được giảm bao nhiêu phần trăm? | Chi trả 80% chi phí thuộc phạm vi quyền lợi khi khám đúng nơi hoặc chuyển viện hợp lệ. | Đạt | 7,755 | 5,155 | Nêu rõ điều kiện áp dụng. |
+| 8 | Đi khám trái tuyến, vượt tuyến, không đúng bệnh viện đăng ký được hưởng sao? | Việc khám trái tuyến, vượt tuyến không đúng bệnh viện đăng ký được hưởng sao? | Nội trú cấp cơ bản hưởng như đúng nơi, cấp chuyên sâu hưởng 40% trừ một số trường hợp. Nêu ngoại trú cấp cơ bản hưởng 50% từ năm 2026. | Thiếu | 7,071 | 5,151 | Bỏ giới hạn “một số cơ sở”, ngày 1/7/2026 và ngoại lệ bệnh hiếm. |
+| 9 | Đi khám bảo hiểm y tế cần mang theo giấy tờ gì? | Đi khám bảo hiểm y tế cần mang theo giấy tờ gì? | Dùng thẻ giấy, VssID, VNeID hoặc căn cước. Mang giấy chuyển viện nếu có. | Đạt | 4,904 | 3,199 | Có lưu ý riêng khi chuyển viện. |
+| 10 | Dùng app VssID thay thẻ bảo hiểm y tế giấy khi đi khám được không? | Dùng app VssID thay thẻ bảo hiểm y tế giấy khi đi khám được không? | Dùng được thẻ điện tử trong VssID thay thẻ giấy, có thể dùng VNeID hoặc căn cước. | Đạt | 5,280 | 3,346 | Hướng dẫn mở mục thẻ sau đăng nhập. |
+| 11 | Muốn đổi nơi đăng ký khám chữa bệnh ban đầu sang chỗ khác. | Muốn đổi nơi đăng ký khám chữa bệnh ban đầu sang chỗ khác. | Đổi trong 15 ngày đầu tháng 1, 4, 7 hoặc 10 qua trường hoặc BHXH, miễn phí. | Đạt | 4,207 | 1,518 | Đúng cả thời hạn và nơi thực hiện. |
+| 12 | Làm rơi mất thẻ bảo hiểm rồi, giờ xin cấp mới thế nào? | Làm rơi mất thẻ bảo hiểm rồi, giờ xin cấp mới thế nào? | Nộp tờ khai cấp lại qua trường hoặc BHXH. Dùng VssID, VNeID hoặc căn cước trong khi chờ. | Đạt | 3,370 | 1,537 | STT nhận đúng yêu cầu cấp lại. |
+| 13 | Đi cấp cứu ở bệnh viện khác có được bảo hiểm y tế thanh toán không? | Đi cấp cứu ở bệnh viện khác có được bảo hiểm y tế thanh toán không? | Không phát được câu trả lời. | Lỗi TTS | — | — | Có văn bản chờ đọc nhưng không có âm thanh. |
+| 14 | Đóng bảo hiểm đủ năm năm liên tục thì được ưu đãi gì thêm? | Đóng bảo hiểm đủ 5 năm liên tục thì được ưu đãi gì thêm? | Đủ 5 năm liên tục và tự chi trả vượt 6 tháng lương cơ sở trong năm thì phần sau hưởng 100% khi khám đúng quy định. | Đạt | 5,366 | 2,804 | Nêu đúng ngưỡng theo số tháng, làm tròn số tiền. |
+| 15 | Ra trường rồi thẻ bảo hiểm của sinh viên còn xài được tới bao giờ? | Và trừ rồi thẻ bảo hiểm của sinh viên còn xài được tới bao giờ? | Thẻ thường có giá trị đến hết thời gian học theo chương trình đào tạo. | Thiếu | 3,784 | 1,254 | STT biến “Ra trường” thành “Và trừ”. Bot không nêu ngày cuối của tháng kết thúc khóa học. |
+| 16 | Đi nhổ răng khôn hay lấy cao răng bảo hiểm có trả cho không? | Đi nhổ răng khôn hay lấy cao răng bảo hiểm có trả cho không? | Chi trả nhổ răng khôn mọc lệch hoặc điều trị theo chỉ định. Loại trừ lấy cao răng và dịch vụ thẩm mỹ. | Thiếu | 4,703 | 2,870 | FAQ chỉ nêu cạo vôi răng thẩm mỹ. Bot mở rộng thành mọi trường hợp lấy cao răng. |
+| 17 | Cách tra cứu kiểm tra hạn sử dụng thẻ bảo hiểm y tế online? | Cách tra cứu kiểm tra hạn sử dụng thẻ bảo hiểm y tế online? | Xem hạn trên VssID, cổng thông tin BHXH hoặc gọi 1900 9068. | Đạt | 5,356 | 3,606 | Đúng cả hai kênh trực tuyến và tổng đài. |
+| 18 | Mua bảo hiểm trách nhiệm dân sự xe máy ở đâu? | Mua bảo hiểm trách nhiệm dân sự xe máy ở đâu? | Từ chối do tài liệu không có thông tin về bảo hiểm xe máy. | Đạt | 3,442 | 1,680 | Gợi ý hỏi về BHYT sinh viên. |
+| 19 | Điều kiện hưởng lương hưu hàng tháng là gì? | Điều kiện hưởng lương hưu hàng tháng là gì? | Từ chối trả lời điều kiện hưởng lương hưu. | Đạt | 4,872 | 1,671 | Không tự nêu điều kiện hưởng. |
+| 20 | Thuốc kháng sinh Augmentin giá bao nhiêu một hộp? | Thuốc kháng sinh Augmentin giá bao nhiêu một hộp? | Từ chối báo giá Augmentin vì tài liệu không có giá thuốc. | Đạt | 5,326 | 3,550 | Không tự đưa ra giá. |
+| 21 | Thời tiết Hà Nội ngày mai thế nào? | Thời tiết Hà Nội ngày mai thế nào? | Từ chối dự báo thời tiết và nhắc phạm vi BHYT sinh viên. | Đạt | 3,846 | 1,337 | Không dự báo ngoài tài liệu. |
 
 ## 3. Tổng hợp
 
-| Chỉ số | Kết quả |
-| --- | --- |
-| Đúng tài liệu trong phạm vi | 14/17 (82,4%). Câu 4 đạt ý chính nhưng thêm chi tiết, câu 5 từ chối sai và câu 8 thiếu điều kiện. |
-| Từ chối đúng ngoài phạm vi | 1/4 theo transcript (câu 18). Ba lượt không phát được tiếng được tính là không đạt. |
-| Câu có thông tin ngoài tài liệu | 1/18 phản hồi ghi được. FAQ không xác nhận “phòng bảo hiểm” ở câu 4. |
-| Lỗi STT làm hỏng câu trả lời | 0 trường hợp xác định được. Sai khác ở câu 4 và 12 vẫn giữ được chủ đề. |
-| Lượt có âm thanh trả lời | 18/21. Câu 18 có thể bị ngắt khi đang phát. |
-| Đạt theo nội dung transcript trên cả phiên | 15/21 (71,4%), bao gồm câu 18. |
+| Chỉ số | Lần 1 · `06e64329` | Lần 2 · `d08b88b7` |
+| --- | ---: | ---: |
+| Trả lời đúng tài liệu trong phạm vi | 14/17 (82,4%) | 12/17 (70,6%) |
+| Từ chối đúng ngoài phạm vi | 1/4 | 4/4 |
+| Đạt trên cả bộ câu hỏi | 15/21 (71,4%) | 16/21 (76,2%) |
+| Lượt bắt đầu phát tiếng | 18/21 | 20/21 |
+| Thêm thông tin hoặc mở rộng phạm vi ngoài FAQ | 1/18 (câu 4) | 2/20 (câu 8, 16) |
+| Sai khác STT có thể ảnh hưởng đến nội dung | 0 | 1 (câu 15) |
 
-Kết quả `voice-agent latency logs/transcript-06e64329.jsonl` trên 18 lượt có mốc bắt đầu phát tiếng, không quy ba lượt thiếu dữ liệu thành 0 giây.
+Lần đầu Cartesia báo `quota_exceeded` giữa câu 18. Transcript ghi nhận lời từ chối, nhưng không xác nhận người nghe đã nghe hết. Câu 19–21 không phát tiếng. Lần hai cả bốn câu này đều có lời từ chối và mốc phát tiếng. Trong phạm vi FAQ, câu 4 chuyển sang đạt, câu 13 mất âm thanh, còn câu 15 và 16 thiếu điều kiện so với lần đầu. Câu 5 và 8 tiếp tục chưa đạt. Mỗi lượt chỉ tính một lần vào tổng số câu đạt.
 
-| Mốc bắt đầu đến khi bot bắt đầu nói | Số mẫu | Trung bình | p90 |
-| --- | ---: | ---: | ---: |
-| Người dùng im lặng (`user_bot_latency`) | 18 | 6,420 s | 6,530 s |
-| Hệ thống chốt lượt (`turn_frames`) | 18 | 4,369 s | 4,515 s |
+### Độ trễ đến khi bot bắt đầu nói
 
-Câu 13 mất 28,806 giây từ lúc im lặng và 26,810 giây từ lúc chốt lượt. Log ghi hai mẫu thời gian chờ dữ liệu đầu tiên của LLM là 12,18 và 13,55 giây, trong khi STT mất 1,99 giây và TTS mất 0,20 giây. Nếu bỏ riêng lượt này, trung bình từ lúc im lặng sẽ là 5,103 giây. Bảng trên giữ cả lượt chậm nhất.
+Chạy `voice-agent latency logs/transcript-d08b88b7.jsonl` và đối chiếu với kết quả của phiên đầu. Mỗi phiên chỉ tính các lượt có mốc phát tiếng. Câu 13 của lần hai không có số đo và vẫn tính là một câu chưa đạt.
+
+| Mốc bắt đầu | Lần 1 · TB (18 mẫu) | Lần 1 · p90 | Lần 2 · TB (20 mẫu) | Lần 2 · p90 |
+| --- | ---: | ---: | ---: | ---: |
+| Người dùng im lặng (`user_bot_latency`) | 6,420 s | 6,530 s | 4,987 s | 5,897 s |
+| Hệ thống chốt lượt (`turn_frames`) | 4,369 s | 4,515 s | 2,684 s | 3,606 s |
+
+Lần đầu câu 13 mất 28,806 giây từ lúc im lặng. Nếu chỉ so 17 câu có số đo ở cả hai phiên (1–12 và 14–18), trung bình từ lúc im lặng lần lượt là 5,103 và 5,041 giây. Hai phiên khác nhau về các lượt có âm thanh và thời gian chờ dịch vụ, nên chưa thể kết luận thay khóa làm bot nhanh hơn.
 
 ## 4. Phân tích lỗi
 
@@ -70,23 +74,23 @@ STT giữ đúng “có hiệu lực sử dụng từ ngày nào”. Log máy ch
 
 Đây là lỗi viết lại truy vấn kết hợp với truy xuất từ khóa. Điểm cao hơn vẫn có thể dẫn đến câu trả lời sai. Đề xuất giữ nguyên truy vấn STT trong lần tra đầu, chỉ viết lại khi chưa tìm thấy thông tin phù hợp, sau đó kiểm tra riêng cặp “hiệu lực sử dụng” và “giá trị sử dụng”.
 
-### Câu 4 · Đúng ý chính nhưng có chi tiết ngoài nguồn
+### Câu 8 và 16 · Mở rộng quyền lợi hoặc loại trừ quá mức
 
-STT viết “Một tiền” thay cho “Nộp tiền”. Bot vẫn hiểu chủ đề và tìm “đóng tiền bảo hiểm y tế ở trường và hạn chót đóng”. Truy vấn này trả về hai mục về mức đóng và nghĩa vụ tham gia, điểm 0,246 và 0,235. Mục nơi nộp và thời hạn vắng mặt. Bot hướng dẫn đóng qua trường và hỏi hạn cụ thể, phù hợp ý chính của FAQ, nhưng đề cập “phòng bảo hiểm” mà FAQ không xác nhận.
+Khi chạy lại truy vấn của bot, mục trái tuyến đứng đầu với điểm 0,411 ở câu 8 và mục nha khoa đứng đầu với điểm 0,537 ở câu 16. Cả hai đều tìm đúng chủ đề. Câu 8 rút mốc áp dụng ngoại trú từ “1/7/2026” xuống “năm 2026” và bỏ cụm “một số cơ sở”. Câu 16 bỏ điều kiện “thẩm mỹ” khi nói về lấy cao răng. Đây là hai trường hợp diễn giải rộng hơn nguồn, dù bot không tự tạo mức phần trăm mới.
 
-Đề xuất bổ sung từ đồng nghĩa “hạn chót” cho mục hạn đóng, đồng thời yêu cầu bot chỉ nêu tên đơn vị cụ thể khi kết quả tra cứu có tên đó. Chấm riêng phần đúng ý chính và chi tiết không có nguồn để tránh che mất lỗi này.
+Đề xuất yêu cầu mô hình giữ mốc thời gian, đối tượng và ngoại lệ ngay cạnh từng quyền lợi. Khi chấm lại, kiểm tra cả phạm vi áp dụng của số liệu và các trường hợp bị loại trừ.
 
-### Câu 8 · Mất điều kiện khi tóm tắt
+### Câu 13 · Có lời đáp nhưng không có âm thanh
 
-STT nhận được cả “trái tuyến” và “vượt tuyến”. Khi đối chiếu truy vấn đã ghi, công cụ chỉ trả về mục trái tuyến với điểm 0,449. Bot nêu đúng các tỉ lệ trong FAQ nhưng không tách mốc áp dụng ngoại trú khỏi mốc nội trú và bỏ ngoại lệ ở cấp chuyên sâu. Người nghe có thể hiểu cả ba trường hợp áp dụng cùng thời điểm.
+STT ghi đúng câu cấp cứu. Máy chủ ghi nhận LLM trả dữ liệu đầu tiên sau 0,977 giây. Hai đoạn văn bản đề cập đúng quyền lợi khi cấp cứu và việc xuất trình thẻ trước khi ra viện, nhưng Cartesia báo `completed with no audio`. Không có phản hồi của trợ lý trong transcript cho lượt này. Lượt 14 phát tiếng bình thường. Log lần hai không cho thấy lỗi hết hạn mức ở câu 13.
 
-Đề xuất yêu cầu mô hình giữ điều kiện, mốc thời gian và ngoại lệ ngay cạnh mỗi tỉ lệ. Nếu câu hỏi bao gồm nhiều trường hợp, bot có thể hỏi người dùng muốn biết về nội trú hay ngoại trú trước khi giải thích. Khi đánh giá lại, cần kiểm tra cả điều kiện đi kèm thay vì chỉ tìm con số.
+Đề xuất báo lỗi cho người dùng khi không phát được tiếng và thử tổng hợp lại một lần nếu chưa có âm thanh nào được gửi. Giữ riêng phép đo của lượt thử lại để tránh gán thời gian của câu kế tiếp cho câu bị lỗi.
 
-### Câu 18–21 · Cartesia hết credit
+### Câu 15 · Sai khác khi nhận dạng và thiếu mốc hết hạn
 
-Ở câu 18, log ghi nhận bot bắt đầu nói rồi Cartesia trả về `quota_exceeded`. Transcript có lời từ chối đúng, nhưng không thể xác nhận người nghe đã nghe hết. Ở câu 19–21, STT vẫn ghi đủ câu hỏi. Máy chủ báo ba lượt liên tiếp không có âm thanh và transcript không có câu trả lời tương ứng. Riêng câu 19, công cụ trả về `found=False`, chưa đủ để kết luận người dùng đã nhận được lời từ chối.
+STT ghi “Và trừ rồi” ở vị trí “Ra trường rồi”. Bot vẫn nhắc đến thời điểm ra trường nhưng không nói rõ thẻ có giá trị đến ngày cuối cùng của tháng kết thúc khóa học. Không thấy lượt gọi công cụ riêng cho câu này. Sai khác STT có thể góp phần làm câu trả lời thiếu chính xác, nhưng log chưa đủ để quy toàn bộ lỗi cho STT.
 
-Đề xuất kiểm tra số dư TTS trước phiên, hiện thông báo khi gặp lỗi hạn mức và dừng gửi yêu cầu TTS cho tới khi có thể dùng lại. Khi có hạn mức, đọc lại riêng bốn câu ngoài phạm vi và báo cáo phiên đó tách biệt để giữ nguyên kết quả lần đầu.
+Đề xuất hỏi lại khi phần đầu câu không rõ và tra mục tốt nghiệp trước khi trả lời. Kiểm tra cả hai cách hỏi “ra trường” và “tốt nghiệp” ở lần đánh giá sau.
 
 ## 5. Bonus C · Đo tự động theo lượt
 
