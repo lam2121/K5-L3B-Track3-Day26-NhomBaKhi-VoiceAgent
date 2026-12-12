@@ -15,6 +15,7 @@ description: "Task list for Track 002 (Nguyễn Trọng Khiêm — 2A202604109)"
 - Setup used the project's Docker environment in place of a local virtual environment. The Docker runtime overrides the local VAD settings for CP5. This run uses [the spoken script](cp5.md), the final VAD settings and OpenRouter transcription on the demo machine. The Deepgram tuning measurements are reported separately.
 - Session `06e64329` captured 21 spoken questions. Audio started on 18 turns. Cartesia reported `quota_exceeded` during question 18 and produced no audio for questions 19–21. See [the report](../../docs/EVALUATION.md) for the scoring and latency denominators.
 - Local Docker checks passed with Ruff, 70 pytest cases and all seven submission checks.
+- [Draft PR #4](https://github.com/lam2121/K5-L3B-Track3-Day26-NhomBaKhi-VoiceAgent/pull/4) targets `main`. The remaining T008 sync depends on #3 landing. The roster update used the latest `main` at `d67962e` and only changed Khiêm's entry.
 
 ## Format: `[ID] [P?] [Story] Description`
 
@@ -78,8 +79,8 @@ description: "Task list for Track 002 (Nguyễn Trọng Khiêm — 2A202604109)"
 
 ## Phase 6: Polish & Sequential Roster Update
 
-- [ ] T013 Run `ruff check . && pytest -q` and open final PR from `002-eval-and-docs` to `main`
-- [ ] T014 Pull latest `main` and fill `## NguyenTrongKhiem-2A202604109` sequentially in `TEAM.md`
+- [X] T013 Run `ruff check . && pytest -q` and open final PR from `002-eval-and-docs` to `main`
+- [X] T014 Pull latest `main` and fill `## NguyenTrongKhiem-2A202604109` sequentially in `TEAM.md`
 
 ## Dependencies & Execution Order
 
