@@ -1,7 +1,7 @@
 # CP4 Tuning & Bonus Measurements (`003-tuning-and-bonus`)
 
 **Owner**: Nguyễn Văn Lâm (`2A202604115`)  
-**Đo bởi**: Nguyễn Duy Hưng (`2A202604110`), 12/12/2026 19:27–19:44, trên máy của Hưng  
+Nguyễn Duy Hưng (`2A202604110`) đo CP4 trên máy của Hưng từ 19:27 đến 19:44 ngày 12/12/2026. Nguyễn Văn Lâm đo riêng phần Bonus C trên Docker.
 **Handoff To**: Nguyễn Trọng Khiêm (`2A202604109`) → copy table & conclusion into `ARCHITECTURE.md` Section 4 (and before/after Bonus numbers into `docs/EVALUATION.md`).
 
 > **Rule**: Every latency, interruption count, and accuracy value MUST come from actual `voice-agent run` runs (≥ 5 identical spoken questions per configuration).
@@ -76,6 +76,44 @@ Câu 4 và câu 5 không gọi tool ở một số lần (chỉ 1 lần gọi LL
 
 ## Số liệu trước / sau bài Nâng cao (Bonus)
 
-- **Bài đã chọn** (`docs/advanced/README.md`): `<chưa làm>`
-- **Lệnh / test mới**: `<chưa làm>`
-- **Kết quả đo trước / sau**: `<chưa làm>`
+### C. Đo latency tự động
+
+Mục tiêu là lấy trung bình và p90 trực tiếp từ transcript. Phiên thoại `fcff6b53` của Lâm dùng GPT-4o Transcribe và GPT-4.1 mini qua OpenRouter, Cartesia Sonic 3.6, `VAD_STOP_SECS=0.2`, `VAD_CONFIDENCE=0.7` và `LLM_MAX_TOKENS=300`. Phiên này dùng bộ câu hỏi và STT khác với CP4 nên được phân tích riêng.
+
+Để so sánh, nhóm dùng lại bộ ghi `TranscriptLogger` tại `d67962e` trong Docker ngoại tuyến, ghi lại 6 dòng người dùng và 7 dòng trợ lý của cùng phiên, gồm lời chào. Cột sau lấy trực tiếp từ JSONL của phiên thoại thật có observer. Chỉ so sánh khả năng ghi số đo của hai phiên bản. Không dùng thời gian phát lại để tính tốc độ phản hồi.
+
+| Bằng chứng trong JSONL | Bộ ghi cũ | Có observer |
+| --- | ---: | ---: |
+| Lượt có độ trễ tự động | 0/6 | 6/6 |
+| Số mẫu TTFB | 0 | 21 (4 STT, 11 LLM, 6 TTS) |
+| Trung bình cả phiên từ khi người dùng im lặng | Không có dữ liệu | 5,247 s |
+| p90 cả phiên | Không có dữ liệu | 6,660 s |
+
+| Lượt | Nội dung | Độ trễ (s) |
+| --- | --- | ---: |
+| 1 | Tham gia BHYT khi học đại học | 5,870 |
+| 2 | Mức đóng một năm | 6,660 |
+| 3 | Nơi và hạn đóng | 5,081 |
+| 4 | Mức hưởng đúng tuyến | 4,992 |
+| 5 | Bảo hiểm xe máy, ngoài phạm vi | 5,927 |
+| 6 | Người dùng chen ngang khi bot đang trả lời câu 5 | 2,951 |
+
+Năm câu đầu có trung bình **5,706 s**, p90 **6,660 s**. Cả 5 câu có nội dung phù hợp với FAQ hoặc được từ chối đúng phạm vi theo transcript. Bot bị ngắt ở câu 5 nên transcript chưa chứng minh người nghe đã nghe trọn câu từ chối. Lượt 6 được tính riêng khi so sánh năm câu. Với 6 mẫu, p90 theo thứ hạng gần nhất là mẫu thứ 6 sau khi sắp tăng dần.
+
+### Đối chiếu hai mốc bắt đầu đo trong phiên thoại mới
+
+Trong phiên `e680a5df` trên Docker, lệnh `voice-agent latency logs/transcript-e680a5df.jsonl` ghi nhận 5 lần bot bắt đầu trả lời. Cả 5 lần đều có cặp mốc `UserStoppedSpeakingFrame` và `BotStartedSpeakingFrame` trong JSONL.
+
+| Điểm bắt đầu tính đến khi bot nói | Số mẫu | Trung bình | p90 |
+| --- | ---: | ---: | ---: |
+| Người dùng im lặng theo VAD | 5 | 6,529 s | 8,449 s |
+| Pipecat chốt lượt người dùng | 5 | 3,534 s | 4,677 s |
+
+Hai cách tính trên cùng năm phản hồi chênh nhau trung bình 2,995 giây. Khoảng này nằm trước lúc Pipecat chốt lượt, gồm thời gian chờ phát hiện im lặng và xử lý cuối lượt. Khi người dùng chen ngang, STT nhận sai câu hỏi về mất thẻ. Sau khi người dùng nhắc lại, bot hướng dẫn cấp lại thẻ. Phiên này dùng kịch bản demo riêng nên được tách khỏi bốn cấu hình CP4.
+
+### Cách đọc kết quả
+
+- `voice-agent latency logs/transcript-fcff6b53.jsonl` tổng hợp cả 6 lượt trên máy đo. Với phiên mới, thay tên file tương ứng. `voice-agent latency "logs/transcript-*.jsonl"` tổng hợp mọi phiên trong thư mục.
+- `TranscriptLatencyObserver` trong [latency.py](../../src/voice_agent/latency.py) dùng Pipecat để tính `user_bot_latency` từ khi VAD ước tính người dùng im lặng đến khi bot bắt đầu nói. Lời chào bị loại. Mỗi lần gọi dịch vụ có thể tạo một mẫu `service_ttfb`, nên số mẫu từng dịch vụ có thể khác số lượt.
+- Các phiên mới còn ghi `turn_frames` với `user_stopped_ts` và `bot_started_ts` tại hai frame `UserStoppedSpeakingFrame` và `BotStartedSpeakingFrame`. Lệnh CLI tính riêng khoảng từ lúc chốt lượt đến khi bot nói. Phiên trên được ghi trước khi thêm hai mốc này, nên bảng chỉ báo cáo độ trễ từ lúc im lặng.
+- [Kiểm thử Bonus](../../tests/test_latency.py) bao gồm phép đo từ VAD, loại lời chào, ghi TTFB, đọc nhiều file, xử lý dữ liệu lỗi và tính p90. Log thô được giữ tại máy đo.

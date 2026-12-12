@@ -19,9 +19,12 @@ Mỗi thành viên tự cập nhật mục `HoVaTen-MSSV` của mình sau khi ho
 
 ## NguyenVanLam-2A202604115
 
-- Phần việc đã làm: (Track `003-tuning-and-bonus` — sẽ bổ sung sau CP4/CP5)
-- Commit / file chính: `specs/003-tuning-and-bonus/`, `report/README.md`, `src/voice_agent/`, `tests/`
-- Điều học được: (cập nhật sau khi hoàn thành)
+- Phần việc đã làm (Track `003-tuning-and-bonus`)
+  - Thiết lập Spec Kit, phân công ba track và tổng hợp kết quả CP4 do Nguyễn Duy Hưng đo trên bốn cấu hình.
+  - Triển khai observer Pipecat ghi độ trễ và TTFB vào JSONL, lệnh `voice-agent latency` tính trung bình và p90, cùng các kiểm thử cho phần đo tự động.
+  - Cấu hình STT qua OpenRouter, chạy phiên thoại trên Docker và đối chiếu cách ghi cũ với log mới. Cả 6 lượt có số đo tính từ lúc người dùng im lặng, gồm 5 câu chuẩn và 1 lượt chen ngang.
+- File chính gồm [kết quả CP4 và Bonus](specs/003-tuning-and-bonus/tuning-results.md), `src/voice_agent/latency.py`, `src/voice_agent/transcript.py`, `src/voice_agent/cli.py` và `tests/test_latency.py`.
+- Điều học được là phải phân biệt lúc người dùng ngừng nói với lúc hệ thống chốt lượt. Tính cả lượt chen ngang ngắn làm trung bình giảm từ 5,706 xuống 5,247 giây dù cấu hình không đổi.
 
 ## NguyenDuyHung-2A202604110
 
