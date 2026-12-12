@@ -1,34 +1,63 @@
-# Knowledge base mẫu — Voice Agent cơ bản
+# Knowledge base — Bảo hiểm y tế cho sinh viên
 
-Mỗi mục bắt đầu bằng "## Câu hỏi". Phần bên dưới là câu trả lời mà agent được phép dùng.
-Học viên thay file này bằng tài liệu của domain mình chọn (tối thiểu 15 mục).
+Phần trước heading "##" đầu tiên bị bỏ qua khi parse, dùng để ghi chú cho người viết.
+Heading phải khớp từng ký tự với specs/001-knowledge-domain/contracts/headings.md (đã LOCKED).
 
-## Voice agent là gì?
-Voice agent là hệ thống trò chuyện bằng giọng nói: nghe người dùng nói, hiểu ý định, có thể gọi công cụ để lấy thông tin, rồi trả lời lại bằng giọng nói theo thời gian thực.
+Quy tắc viết câu trả lời (sẽ được đọc thành giọng nói):
+- 2 đến 4 câu ngắn, văn nói tự nhiên, tự đủ nghĩa, không cần đọc mục khác mới hiểu.
+- Không dùng markdown: không gạch đầu dòng, bảng, in đậm, link.
+- Số tiền, phần trăm, mốc thời gian viết rõ ràng, dễ đọc: "bốn phẩy năm phần trăm" hoặc "4,5%" đều được.
+- Chỉ ghi điều đã kiểm chứng từ nguồn chính thức (Luật BHYT bản hiện hành, nghị định hướng dẫn, BHXH Việt Nam).
+- Có thể thêm từ đồng nghĩa người dùng hay nói (ví dụ "thẻ bảo hiểm", "BHYT", "bảo hiểm y tế").
+- Thay toàn bộ dòng [CẦN ĐIỀN] bằng câu trả lời thật trước khi merge.
 
-## Pipeline cascade STT LLM TTS hoạt động như thế nào?
-Pipeline cascade gồm ba bước nối tiếp. Speech-to-Text chuyển giọng nói thành văn bản, mô hình ngôn ngữ LLM đọc văn bản và tạo câu trả lời, sau đó Text-to-Speech đọc câu trả lời thành giọng nói. Ưu điểm là dễ thay từng thành phần và dễ debug.
+## Sinh viên có bắt buộc phải mua bảo hiểm y tế BHYT không?
+[CẦN ĐIỀN] Sinh viên thuộc nhóm đối tượng nào theo Luật BHYT, có bắt buộc tham gia không, tham gia qua đâu.
 
-## Speech-to-Text STT là gì?
-Speech-to-Text, hay nhận dạng giọng nói, là mô hình chuyển âm thanh thành văn bản. Ví dụ Whisper, GPT-4o Transcribe hoặc Deepgram Nova. Chất lượng STT ảnh hưởng trực tiếp tới việc agent hiểu đúng câu hỏi.
+## Mức đóng bảo hiểm y tế sinh viên là bao nhiêu tiền?
+[CẦN ĐIỀN] Mức đóng bằng bao nhiêu phần trăm lương cơ sở, mức lương cơ sở hiện hành, số tiền sinh viên tự đóng cho 12 tháng sau khi trừ hỗ trợ.
 
-## Text-to-Speech TTS là gì?
-Text-to-Speech là mô hình tổng hợp giọng nói từ văn bản. Có thể chỉnh giọng đọc, tốc độ và phong cách. TTS dạng streaming giúp phát âm thanh ngay khi có câu đầu tiên, giảm thời gian chờ.
+## Nhà nước hỗ trợ bao nhiêu phần trăm tiền BHYT cho sinh viên?
+[CẦN ĐIỀN] Tỷ lệ ngân sách nhà nước hỗ trợ tối thiểu cho học sinh, sinh viên; địa phương có thể hỗ trợ thêm.
 
-## VAD phát hiện giọng nói là gì?
-VAD, viết tắt của Voice Activity Detection, xác định lúc nào người dùng đang nói và lúc nào im lặng. Dự án này dùng Silero VAD. Tham số stop secs quyết định im lặng bao lâu thì coi là người dùng đã nói xong.
+## Nộp tiền BHYT sinh viên ở đâu, hạn đóng lúc nào?
+[CẦN ĐIỀN] Đóng qua nhà trường (phòng phụ trách), phương thức đóng (theo năm hoặc theo đợt), thời điểm thu thường gặp.
 
-## Độ trễ latency trong voice agent là gì?
-Độ trễ là khoảng thời gian từ lúc người dùng ngừng nói đến lúc nghe được âm thanh đầu tiên của bot. Hội thoại tự nhiên cần độ trễ dưới khoảng một giây. Độ trễ gồm thời gian chờ VAD, STT, thời gian ra token đầu tiên của LLM và thời gian ra âm thanh đầu tiên của TTS.
+## Thẻ BHYT sinh viên có giá trị sử dụng từ khi nào?
+[CẦN ĐIỀN] Thẻ có giá trị từ ngày nào đối với sinh viên năm nhất và sinh viên các năm tiếp theo.
 
-## Làm sao để giảm độ trễ?
-Có thể giảm stop secs của VAD, chọn model LLM nhỏ và nhanh, giới hạn số token trả lời, dùng TTS streaming và đặt server gần người dùng. Đổi lại, stop secs quá nhỏ sẽ dễ cắt ngang khi người dùng ngập ngừng.
+## Đã có BHYT hộ gia đình thì có cần tham gia lại ở trường không?
+[CẦN ĐIỀN] Mỗi người chỉ cần một thẻ BHYT; đã có thẻ theo nhóm khác thì xử lý thế nào, nộp gì cho trường.
 
-## Barge-in hay ngắt lời là gì?
-Barge-in là khả năng người dùng nói chen ngang khi bot đang nói. Khi phát hiện người dùng nói, bot dừng phát âm thanh và lắng nghe câu mới. Trong dự án này bật tắt bằng biến ALLOW INTERRUPTIONS.
+## Khám đúng tuyến được BHYT chi trả mấy phần trăm chi phí?
+[CẦN ĐIỀN] Mức hưởng của sinh viên khi khám đúng nơi đăng ký ban đầu hoặc đúng quy định chuyển tuyến; nói rõ theo quy định hiện hành (cấp chuyên môn kỹ thuật thay cho "tuyến").
 
-## Function calling giúp gì cho voice agent?
-Function calling cho phép LLM gọi công cụ như tra cứu tài liệu, kiểm tra đơn hàng hay đặt lịch. Nhờ vậy câu trả lời dựa trên dữ liệu thật thay vì mô hình tự đoán, giảm hiện tượng bịa thông tin.
+## Đi khám trái tuyến hoặc vượt tuyến thì được hưởng thế nào?
+[CẦN ĐIỀN] Mức hưởng khi tự đi khám không đúng nơi đăng ký, khác nhau giữa nội trú và ngoại trú, theo quy định hiện hành.
 
-## Pipecat là gì?
-Pipecat là framework mã nguồn mở bằng Python để xây dựng voice agent thời gian thực. Pipecat ghép các thành phần như transport, STT, LLM, TTS thành một pipeline và hỗ trợ nhiều nhà cung cấp dịch vụ khác nhau.
+## Đi khám BHYT cần mang theo giấy tờ gì?
+[CẦN ĐIỀN] Thẻ BHYT hoặc ảnh thẻ trên VssID hoặc căn cước có gắn chip / VNeID, giấy tờ tùy thân có ảnh nếu cần.
+
+## Dùng ứng dụng VssID thay thẻ BHYT giấy được không?
+[CẦN ĐIỀN] VssID và VNeID có thay được thẻ giấy khi đi khám không, cách lấy ảnh thẻ trên ứng dụng.
+
+## Đổi nơi đăng ký khám chữa bệnh ban đầu như thế nào?
+[CẦN ĐIỀN] Được đổi vào thời điểm nào trong năm, đổi qua trường hoặc qua cổng dịch vụ công / VssID.
+
+## Mất thẻ bảo hiểm y tế thì xin cấp lại thẻ BHYT ra sao?
+[CẦN ĐIỀN] Thủ tục cấp lại thẻ khi mất hoặc hỏng, nộp ở đâu, mất bao lâu, có phí không; có thể dùng VssID trong lúc chờ.
+
+## Cấp cứu ở bệnh viện bất kỳ có được BHYT thanh toán không?
+[CẦN ĐIỀN] Trường hợp cấp cứu được khám ở cơ sở bất kỳ và mức hưởng; cần xuất trình thẻ trong thời hạn nào.
+
+## Tham gia BHYT liên tục 5 năm có quyền lợi gì?
+[CẦN ĐIỀN] Điều kiện được hưởng 100% khi tham gia đủ 5 năm liên tục và chi phí cùng chi trả vượt mức quy định trong năm.
+
+## Tốt nghiệp ra trường thì thẻ BHYT sinh viên còn hạn đến khi nào?
+[CẦN ĐIỀN] Thẻ của sinh viên năm cuối có giá trị đến thời điểm nào; sau khi ra trường cần tham gia BHYT theo nhóm nào.
+
+## BHYT có chi trả khám răng, nhổ răng không?
+[CẦN ĐIỀN] Dịch vụ nha khoa nào được BHYT chi trả (ví dụ điều trị, nhổ răng bệnh lý) và dịch vụ nào không (thẩm mỹ, làm răng giả...).
+
+## Tra cứu, kiểm tra thẻ BHYT còn hạn sử dụng bằng cách nào?
+[CẦN ĐIỀN] Tra cứu trên ứng dụng VssID, trang baohiemxahoi.gov.vn hoặc tổng đài BHXH; cần thông tin gì để tra.
