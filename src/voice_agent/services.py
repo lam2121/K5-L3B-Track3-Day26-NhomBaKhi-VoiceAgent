@@ -29,6 +29,7 @@ def build_stt(cfg: AgentConfig):
 
         return OpenAISTTService(
             api_key=cfg.api_key("openai"),
+            base_url=cfg.stt_base_url or None,
             settings=OpenAISTTService.Settings(
                 **_drop_empty(model=model, language=_language(cfg.language))
             ),
