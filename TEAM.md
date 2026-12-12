@@ -25,9 +25,17 @@ Mỗi thành viên tự cập nhật mục `HoVaTen-MSSV` của mình sau khi ho
 
 ## NguyenDuyHung-2A202604110
 
-- Phần việc đã làm: (Track `001-knowledge-domain` — sẽ bổ sung sau CP2)
-- Commit / file chính: `specs/001-knowledge-domain/`, `knowledge/faq.md`, `.env.example`
-- Điều học được: (cập nhật sau khi hoàn thành)
+- Phần việc đã làm (Track `001-knowledge-domain`, CP2):
+  - Đề xuất 3 domain, cả nhóm chốt domain **Bảo hiểm y tế cho sinh viên**; viết và khoá contract 17 heading trong `specs/001-knowledge-domain/contracts/headings.md` để Track 002 viết eval song song.
+  - Viết `knowledge/faq.md` 17 mục từ nguồn chính thức (Luật BHYT sửa đổi 2024, Nghị định 188/2025/NĐ-CP, công văn BHXH Việt Nam về BHYT HSSV năm học 2026–2027, lương cơ sở 2.530.000 đồng từ 1/7/2026); câu trả lời viết theo văn nói, không markdown. Kiểm tra retrieval: 17/17 câu diễn đạt lại ra đúng mục top-1, 7/8 câu ngoài phạm vi bị chặn.
+  - Đặt `AGENT_NAME`, `AGENT_GREETING`, `AGENT_PERSONA` cho domain trong `.env.example`.
+  - Chạy thử end-to-end bằng giọng với OpenRouter (LLM) + Deepgram `nova-3` (STT) + Cartesia (TTS); phát hiện bot tự nhận đọc được ảnh và chấp nhận tra thông tin BHYT của người khác, soạn patch thêm 3 quy tắc cho `prompts.py` (đã test trước/sau) và chuyển cho Track 003.
+- Commit / file chính: `10e6b02` (contract + khung FAQ), `90e61dc` (`.env.example`), `ed75549` (17 câu trả lời) — `specs/001-knowledge-domain/contracts/headings.md`, `knowledge/faq.md`, `.env.example`
+- Điều học được:
+  - Với retrieval từ khoá, heading quyết định độ chính xác: lần đầu chỉ 11/17 câu đúng; phải đưa từ đồng nghĩa người dùng hay nói vào heading và tránh hai heading dùng chung từ khoá chính mới đạt 17/17.
+  - Một từ vô hại trong heading (như "kết quả", "bệnh viện") có thể làm câu ngoài phạm vi lọt qua ngưỡng `KB_MIN_SCORE`.
+  - Knowledge base đúng chưa đủ để chống bịa: system prompt phải nói rõ giới hạn của agent, nếu không LLM tự nhận khả năng không có.
+  - `voice-agent check --online` chỉ thử key của LLM; key dùng cho cổng trung gian vẫn báo "hợp lệ" dù STT/TTS sẽ lỗi 401.
 
 ## NguyenTrongKhiem-2A202604109
 
