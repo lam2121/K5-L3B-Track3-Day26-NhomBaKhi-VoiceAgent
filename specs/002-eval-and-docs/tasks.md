@@ -8,6 +8,15 @@ description: "Task list for Track 002 (Nguyễn Trọng Khiêm — 2A202604109)"
 **Owner**: Nguyễn Trọng Khiêm (`2A202604109`)  
 **Prerequisites**: [plan.md](./plan.md), [spec.md](./spec.md), `specs/001-knowledge-domain/contracts/headings.md`
 
+## Evidence · 12 December 2026
+
+- Sync 1 landed through PRs #1 and #2 instead of the planned integration branch. The 17 non-null expectations in `64df40f` match the locked FAQ headings. All 21 retrieval cases passed on Docker, including four out-of-scope cases. These results were measured locally.
+- CP4 comes from `7db0070`. This branch builds on [PR #3](https://github.com/lam2121/K5-L3B-Track3-Day26-NhomBaKhi-VoiceAgent/pull/3) at `fd0c27a` so the observer and OpenRouter STT support are available before that PR lands on `main`.
+- Setup used the project's Docker environment in place of a local virtual environment. The Docker runtime overrides the local VAD settings for CP5. This run uses [the spoken script](cp5.md), the final VAD settings and OpenRouter transcription on the demo machine. The Deepgram tuning measurements are reported separately.
+- Session `06e64329` captured 21 spoken questions. Audio started on 18 turns. Cartesia reported `quota_exceeded` during question 18 and produced no audio for questions 19–21. See [the report](../../docs/EVALUATION.md) for the scoring and latency denominators.
+- Local Docker checks passed with Ruff, 70 pytest cases and all seven submission checks.
+- [Draft PR #4](https://github.com/lam2121/K5-L3B-Track3-Day26-NhomBaKhi-VoiceAgent/pull/4) targets `main`. The remaining T008 sync depends on #3 landing. The roster update used the latest `main` at `d67962e` and only changed Khiêm's entry.
+
 ## Format: `[ID] [P?] [Story] Description`
 
 - **[P]**: Can run in parallel (different files, no dependencies)
@@ -15,8 +24,8 @@ description: "Task list for Track 002 (Nguyễn Trọng Khiêm — 2A202604109)"
 
 ## Phase 1: Setup (Shared CP1 Baseline)
 
-- [ ] T001 Pull latest `main`, create local `.venv`, run `python -m pip install -e ".[dev]"`, copy `.env.example` to `.env`, and verify `voice-agent check --online` and `voice-agent run` in `E:\Projects\Lab26Vinuni\K5-L3B-Track3-Day26-NhomBaKhi-VoiceAgent`
-- [ ] T002 Checkout feature branch `002-eval-and-docs` and set `$env:SPECIFY_FEATURE_DIRECTORY = "specs/002-eval-and-docs"`
+- [X] T001 Pull latest `main`, create local `.venv`, run `python -m pip install -e ".[dev]"`, copy `.env.example` to `.env`, and verify `voice-agent check --online` and `voice-agent run` in `E:\Projects\Lab26Vinuni\K5-L3B-Track3-Day26-NhomBaKhi-VoiceAgent`
+- [X] T002 Checkout feature branch `002-eval-and-docs` and set `$env:SPECIFY_FEATURE_DIRECTORY = "specs/002-eval-and-docs"`
 
 ---
 
@@ -26,7 +35,7 @@ description: "Task list for Track 002 (Nguyễn Trọng Khiêm — 2A202604109)"
 
 **Independent Test**: Verify Sections 1, 3, and 5 of `ARCHITECTURE.md` have zero `TODO`s and accurately match `src/voice_agent/` behavior.
 
-- [ ] T003 [P] [US2] Complete Section 1 (System overview & chosen domain scope), Section 3 (Grounding & safety rules from `prompts.py`/`tools.py`), Section 5 (Failure policy), and Section 6 (Python/Pipecat environment) in `ARCHITECTURE.md`
+- [X] T003 [P] [US2] Complete Section 1 (System overview & chosen domain scope), Section 3 (Grounding & safety rules from `prompts.py`/`tools.py`), Section 5 (Failure policy), and Section 6 (Python/Pipecat environment) in `ARCHITECTURE.md`
 
 ---
 
@@ -36,10 +45,10 @@ description: "Task list for Track 002 (Nguyễn Trọng Khiêm — 2A202604109)"
 
 **Independent Test**: Verify `eval/questions.json` parses cleanly and achieves ≥ 80% accuracy on `voice-agent eval` once integrated with `knowledge/faq.md`.
 
-- [ ] T004 [US1] Pull locked `specs/001-knowledge-domain/contracts/headings.md` from Track `001`
-- [ ] T005 [US1] Author ≥ 12 paraphrased/unaccented/colloquial in-scope questions + ≥ 3 out-of-scope (`"expect": null`) questions in `eval/questions.json`
-- [ ] T006 [US1] Cross-check every non-null `"expect"` in `eval/questions.json` matches an exact heading in `specs/001-knowledge-domain/contracts/headings.md`
-- [ ] T007 [US1] Coordinate Sync 1 merge of `001-knowledge-domain` + `002-eval-and-docs` via `integration/cp2-cp3`, verify `ruff check . && pytest -q` and `voice-agent eval` ≥ 80%, and merge into `main` (if any question fails retrieval, report keyword suggestion to Track `001` without editing `knowledge/faq.md`)
+- [X] T004 [US1] Pull locked `specs/001-knowledge-domain/contracts/headings.md` from Track `001`
+- [X] T005 [US1] Author ≥ 12 paraphrased/unaccented/colloquial in-scope questions + ≥ 3 out-of-scope (`"expect": null`) questions in `eval/questions.json`
+- [X] T006 [US1] Cross-check every non-null `"expect"` in `eval/questions.json` matches an exact heading in `specs/001-knowledge-domain/contracts/headings.md`
+- [X] T007 [US1] Coordinate Sync 1 merge of `001-knowledge-domain` + `002-eval-and-docs` via `integration/cp2-cp3`, verify `ruff check . && pytest -q` and `voice-agent eval` ≥ 80%, and merge into `main` (if any question fails retrieval, report keyword suggestion to Track `001` without editing `knowledge/faq.md`)
 
 **Checkpoint**: Sync 1 green on `main` — both `knowledge/faq.md` and `eval/questions.json` pass CI together.
 
@@ -52,7 +61,7 @@ description: "Task list for Track 002 (Nguyễn Trọng Khiêm — 2A202604109)"
 **Independent Test**: `ARCHITECTURE.md` has zero `TODO` tokens outside backticks (`count_todos == 0`).
 
 - [ ] T008 [US2] Pull `main` after Track `003` merges `specs/003-tuning-and-bonus/tuning-results.md` and Bonus module
-- [ ] T009 [US2] Fill `ARCHITECTURE.md` Section 2 (final chosen providers/params) and Section 4 (Baseline + ≥ 3 real tuning configs + trade-off conclusion + Bonus architecture note if applicable)
+- [X] T009 [US2] Fill `ARCHITECTURE.md` Section 2 (final chosen providers/params) and Section 4 (Baseline + ≥ 3 real tuning configs + trade-off conclusion + Bonus architecture note if applicable)
 
 ---
 
@@ -62,16 +71,16 @@ description: "Task list for Track 002 (Nguyễn Trọng Khiêm — 2A202604109)"
 
 **Independent Test**: `docs/EVALUATION.md` has 0 `TODO` tokens and reflects real session transcripts and offline `voice-agent eval` output.
 
-- [ ] T010 [US3] Update local `.env` to finalized CP4 tuning config and paste final `voice-agent eval` output into Section 1 of `docs/EVALUATION.md`
-- [ ] T011 [US3] Run `voice-agent run`, speak all ≥ 15 questions from `eval/questions.json` via `http://localhost:7860/client`, and collect real transcripts from `logs/transcript-*.jsonl` (scrubbing any PII)
-- [ ] T012 [US3] Populate Section 2 (all voice results), Section 3 (summary metrics & real average latency), Section 4 (top 3 error analyses across STT/retrieval/prompt/TTS), and Bonus before/after numbers in `docs/EVALUATION.md`
+- [X] T010 [US3] Update local `.env` to finalized CP4 tuning config and paste final `voice-agent eval` output into Section 1 of `docs/EVALUATION.md`
+- [X] T011 [US3] Run `voice-agent run`, speak all ≥ 15 questions from `eval/questions.json` via `http://localhost:7860/client`, and collect real transcripts from `logs/transcript-*.jsonl` (scrubbing any PII)
+- [X] T012 [US3] Populate Section 2 (all voice results), Section 3 (summary metrics & real average latency), Section 4 (top 3 error analyses across STT/retrieval/prompt/TTS), and Bonus before/after numbers in `docs/EVALUATION.md`
 
 ---
 
 ## Phase 6: Polish & Sequential Roster Update
 
-- [ ] T013 Run `ruff check . && pytest -q` and open final PR from `002-eval-and-docs` to `main`
-- [ ] T014 Pull latest `main` and fill `## NguyenTrongKhiem-2A202604109` sequentially in `TEAM.md`
+- [X] T013 Run `ruff check . && pytest -q` and open final PR from `002-eval-and-docs` to `main`
+- [X] T014 Pull latest `main` and fill `## NguyenTrongKhiem-2A202604109` sequentially in `TEAM.md`
 
 ## Dependencies & Execution Order
 

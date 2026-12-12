@@ -47,6 +47,9 @@ Mỗi thành viên tự cập nhật mục `HoVaTen-MSSV` của mình sau khi ho
 
 ## NguyenTrongKhiem-2A202604109
 
-- Phần việc đã làm: (Track `002-eval-and-docs` — sẽ bổ sung sau CP3/CP5)
-- Commit / file chính: `specs/002-eval-and-docs/`, `eval/questions.json`, `ARCHITECTURE.md`, `docs/EVALUATION.md`
-- Điều học được: (cập nhật sau khi hoàn thành)
+- Phần việc đã làm (Track `002-eval-and-docs`)
+  - Soạn [21 câu đánh giá](eval/questions.json) gồm 17 câu diễn đạt lại và 4 câu ngoài phạm vi. Đối chiếu từng tiêu đề với FAQ đã khóa. Kết quả truy xuất ngoại tuyến đạt 21/21.
+  - Hoàn thiện [kiến trúc](ARCHITECTURE.md), tổng hợp bốn cấu hình CP4 do Hưng đo và mô tả hai cách tính độ trễ trong Bonus C của Lâm.
+  - Cùng nhóm đọc [bộ câu CP5](specs/002-eval-and-docs/cp5.md) qua WebRTC, so sánh transcript với FAQ và phân tích log gọi công cụ trong [báo cáo đánh giá](docs/EVALUATION.md).
+- Commit chính gồm `64df40f` (bộ đánh giá và bản thảo kiến trúc), `10ba496` (cấu hình, kết quả tuning và kịch bản đọc) và `7c30517` (kết quả CP5).
+- Điều học được là cần đối chiếu câu gốc, STT và cả truy vấn gửi vào công cụ. Ở câu 5, STT nghe đúng nhưng mô hình bỏ cụm “sử dụng” khi tìm kiếm. Mục cần tìm biến mất khỏi ba kết quả đầu dù điểm cao nhất tăng từ 0,385 lên 0,471.
