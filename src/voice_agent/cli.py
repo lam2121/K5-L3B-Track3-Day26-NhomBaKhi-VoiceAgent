@@ -117,6 +117,29 @@ def cmd_eval(args: argparse.Namespace) -> int:
     return 0 if acc >= MIN_EVAL_ACCURACY else 1
 
 
+def cmd_latency(args: argparse.Namespace) -> int:
+    """Summarize user-stop-to-bot-start measurements from transcript JSONL files."""
+    from .latency import expand_transcript_paths, load_latency_series, summarize_latencies
+
+    try:
+        paths = expand_transcript_paths(args.paths)
+        silence, frames = load_latency_series(paths)
+        if not silence and not frames:
+            raise ValueError("chưa có phép đo latency trong transcript")
+        for label, values in (("Từ lúc im lặng", silence), ("Từ lúc chốt lượt", frames)):
+            if not values:
+                continue
+            average, p90 = summarize_latencies(values)
+            print(
+                f"{label}: {len(values)} phép đo | "
+                f"trung bình={average:.3f}s | p90={p90:.3f}s"
+            )
+    except (OSError, ValueError) as exc:
+        print(f"✗ {exc}")
+        return 1
+    return 0
+
+
 def cmd_run(args: argparse.Namespace) -> int:
     """Chạy Pipecat runner. Runner cần ``bot()`` nằm trong module __main__."""
     try:
@@ -182,10 +205,15 @@ def submission_checks() -> list[tuple[str, bool, str]]:
     except (ConfigError, ValueError, OSError) as exc:
         checks.append(("Đọc được config/KB/eval", False, str(exc)))
 
-    tracked = subprocess.run(
-        ["git", "ls-files", ".env"], cwd=PROJECT_ROOT, capture_output=True, text=True
-    ).stdout.strip()
-    checks.append(("Không commit .env", not tracked, "file .env đang bị track!"))
+    try:
+        tracked = subprocess.run(
+            ["git", "ls-files", ".env"], cwd=PROJECT_ROOT, capture_output=True, text=True,
+            check=True,
+        ).stdout.strip()
+    except (OSError, subprocess.CalledProcessError):
+        checks.append(("Không commit .env", False, "Cần Git và thư mục .git để kiểm tra"))
+    else:
+        checks.append(("Không commit .env", not tracked, "file .env đang bị track!"))
     return checks
 
 
@@ -213,6 +241,14 @@ def build_parser() -> argparse.ArgumentParser:
     ev = sub.add_parser("eval", help="Đo retrieval accuracy trên eval/questions.json (offline)")
     ev.add_argument("--path", default=EVAL_PATH)
     ev.set_defaults(func=cmd_eval)
+
+    latency = sub.add_parser("latency", help="Tổng hợp latency từ transcript JSONL")
+    latency.add_argument(
+        "paths",
+        nargs="+",
+        help="Đường dẫn hoặc glob transcript, ví dụ logs/transcript-*.jsonl",
+    )
+    latency.set_defaults(func=cmd_latency)
 
     run = sub.add_parser("run", help="Chạy voice agent, mở http://localhost:7860/client")
     run.add_argument("--host", default="localhost")

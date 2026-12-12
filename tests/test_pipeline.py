@@ -57,6 +57,12 @@ def test_openai_compatible_base_url(base_env):
     assert "localhost:11434" in str(llm._client.base_url)
 
 
+def test_openai_stt_compatible_base_url(base_env):
+    cfg = load_config({**base_env, "STT_BASE_URL": "https://openrouter.ai/api/v1"})
+    stt = build_stt(cfg)
+    assert str(stt._client.base_url).rstrip("/") == "https://openrouter.ai/api/v1"
+
+
 def test_tool_registers_on_llm(base_env):
     from voice_agent.knowledge import KnowledgeBase
 
@@ -91,3 +97,12 @@ def test_system_prompt_enforces_voice_and_grounding(base_env):
     assert "Mai" in prompt
     assert SEARCH_KNOWLEDGE in prompt
     assert "markdown" in prompt
+
+
+def test_system_prompt_states_image_and_personal_record_limits(base_env):
+    prompt = " ".join(build_system_prompt(load_config(base_env)).casefold().split())
+
+    assert "không nhận được ảnh" in prompt
+    assert "không truy cập được dữ liệu của bất kỳ ai" in prompt
+    assert "không hỏi thêm họ tên, số thẻ hay mã số nào" in prompt
+    assert "không tra cứu được thông tin cá nhân của ai" in prompt
