@@ -29,13 +29,18 @@ Mỗi thành viên tự cập nhật mục `HoVaTen-MSSV` của mình sau khi ho
   - Đề xuất 3 domain, cả nhóm chốt domain **Bảo hiểm y tế cho sinh viên**; viết và khoá contract 17 heading trong `specs/001-knowledge-domain/contracts/headings.md` để Track 002 viết eval song song.
   - Viết `knowledge/faq.md` 17 mục từ nguồn chính thức (Luật BHYT sửa đổi 2024, Nghị định 188/2025/NĐ-CP, công văn BHXH Việt Nam về BHYT HSSV năm học 2026–2027, lương cơ sở 2.530.000 đồng từ 1/7/2026); câu trả lời viết theo văn nói, không markdown. Kiểm tra retrieval: 17/17 câu diễn đạt lại ra đúng mục top-1, 7/8 câu ngoài phạm vi bị chặn.
   - Đặt `AGENT_NAME`, `AGENT_GREETING`, `AGENT_PERSONA` cho domain trong `.env.example`.
-  - Chạy thử end-to-end bằng giọng với OpenRouter (LLM) + Deepgram `nova-3` (STT) + Cartesia (TTS); phát hiện bot tự nhận đọc được ảnh và chấp nhận tra thông tin BHYT của người khác, soạn patch thêm 3 quy tắc cho `prompts.py` (đã test trước/sau) và chuyển cho Track 003.
-- Commit / file chính: `10e6b02` (contract + khung FAQ), `90e61dc` (`.env.example`), `ed75549` (17 câu trả lời) — `specs/001-knowledge-domain/contracts/headings.md`, `knowledge/faq.md`, `.env.example`
+  - Chạy thử end-to-end bằng giọng với OpenRouter (LLM) + Deepgram `nova-3` (STT) + Cartesia (TTS); phát hiện bot tự nhận đọc được ảnh và chấp nhận tra thông tin BHYT của người khác, soạn patch thêm 3 quy tắc cho `prompts.py` (đã test trước/sau) và áp dụng vào `main`.
+- Hỗ trợ Track `003-tuning-and-bonus` (CP4):
+  - Đo tuning bằng giọng trên máy mình: 4 cấu hình (baseline, `VAD_STOP_SECS=0.6`, `VAD_CONFIDENCE=0.8`, `LLM_MAX_TOKENS=150`) × 5 câu hỏi cố định; tính latency từ log Pipecat, đếm cắt lời / VAD bắt nhầm, đối chiếu đúng/sai với `faq.md`; ghi kết quả và cấu hình chốt vào `specs/003-tuning-and-bonus/tuning-results.md`.
+  - Cập nhật `.env.example` theo cấu hình chốt (OpenRouter + Deepgram + Cartesia, `VAD_CONFIDENCE=0.8`), mỗi tham số có chú thích lý do từ số liệu CP4.
+- Commit / file chính: `10e6b02` (contract + khung FAQ), `90e61dc` (`.env.example`), `ed75549` (17 câu trả lời), `7db0070` (kết quả CP4), `825d0d0` (`.env.example` cấu hình chốt), `5a58a8c` (sửa system prompt) — `specs/001-knowledge-domain/contracts/headings.md`, `knowledge/faq.md`, `.env.example`, `specs/003-tuning-and-bonus/tuning-results.md`, `src/voice_agent/prompts.py`
 - Điều học được:
   - Với retrieval từ khoá, heading quyết định độ chính xác: lần đầu chỉ 11/17 câu đúng; phải đưa từ đồng nghĩa người dùng hay nói vào heading và tránh hai heading dùng chung từ khoá chính mới đạt 17/17.
   - Một từ vô hại trong heading (như "kết quả", "bệnh viện") có thể làm câu ngoài phạm vi lọt qua ngưỡng `KB_MIN_SCORE`.
   - Knowledge base đúng chưa đủ để chống bịa: system prompt phải nói rõ giới hạn của agent, nếu không LLM tự nhận khả năng không có.
   - `voice-agent check --online` chỉ thử key của LLM; key dùng cho cổng trung gian vẫn báo "hợp lệ" dù STT/TTS sẽ lỗi 401.
+  - Độ trễ ~3 s chủ yếu đến từ 2 lần gọi LLM mỗi lượt (quyết định gọi tool rồi trả lời) cộng mạng; chỉnh VAD gần như không rút ngắn phần này, nhưng `VAD_CONFIDENCE` cao hơn giúp tránh VAD bắt nhầm tiếng động — lỗi làm người dùng chờ lâu nhất.
+  - Với 5 câu mỗi cấu hình, một lần bắt nhầm hay STT nghe sai đủ làm số liệu lệch mạnh; phải đọc log từng lượt chứ không chỉ nhìn số trung bình.
 
 ## NguyenTrongKhiem-2A202604109
 
